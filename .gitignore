@@ -1,24 +1,27 @@
-# Logs
-logs
+# dependencies
+node_modules/
+shopapp-voice/node_modules/
+
+# build outputs
+.next/
+shopapp-voice/.next/
+dist/
+build/
+
+# env and local data
+.env
+.env.*
+shopapp-voice/.env
+*.db
+
+# caches and temp
+__pycache__/
+shopapp-voice/__pycache__/
+*.pyc
+.vite/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# editor/system
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+.idea/
+.vscode/

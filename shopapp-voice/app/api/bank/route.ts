@@ -1,0 +1,19 @@
+import { ZodError } from 'zod';
+import { saveBank } from '@/lib/persistence';
+import { bankSchema } from '@/lib/validation';
+
+export const runtime = 'nodejs';
+
+export async function POST(request: Request) {
+  try {
+    const payload = bankSchema.parse(await request.json());
+    const entry = await saveBank(payload);
+    return Response.json({ ok: true, entry });
+  } catch (caught) {
+    if (caught instanceof ZodError) {
+      return Response.json({ error: caught.issues[0]?.message ?? 'Validation failed' }, { status: 400 });
+    }
+    const message = caught instanceof Error ? caught.message : 'Save failed';
+    return Response.json({ error: message }, { status: 500 });
+  }
+}

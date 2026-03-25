@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SalaryEntry {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  amount             Float
+  date               String
+  month              String?
+  notes              String?
+  transcriptOriginal String?
+  transcriptEn       String
+  detectedLanguage   String
+  confidence         String
+  createdAt          DateTime @default(now())
+}
+
+model ExpenseEntry {
+  id                 Int      @id @default(autoincrement())
+  category           String
+  amount             Float
+  date               String
+  description        String?
+  transcriptOriginal String?
+  transcriptEn       String
+  detectedLanguage   String
+  confidence         String
+  createdAt          DateTime @default(now())
+}
+
+model AdvanceEntry {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  amount             Float
+  date               String
+  notes              String?
+  transcriptOriginal String?
+  transcriptEn       String
+  detectedLanguage   String
+  confidence         String
+  createdAt          DateTime @default(now())
+}
+
+model SalesEntry {
+  id                 Int      @id @default(autoincrement())
+  customerName       String?
+  amount             Float
+  date               String
+  notes              String?
+  transcriptOriginal String?
+  transcriptEn       String
+  detectedLanguage   String
+  confidence         String
+  createdAt          DateTime @default(now())
+}
+
+model BankEntry {
+  id                 Int      @id @default(autoincrement())
+  type               String
+  amount             Float
+  date               String
+  description        String?
+  transcriptOriginal String?
+  transcriptEn       String
+  detectedLanguage   String
+  confidence         String
+  createdAt          DateTime @default(now())
+}
